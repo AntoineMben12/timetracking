@@ -4,7 +4,7 @@
 // Adjust these settings for your Parrot OS / MariaDB setup
 // ============================================
 
-define('DB_HOST', 'localhost');
+define('DB_HOST', 'db');
 define('DB_USER', 'root');        // Change to your MariaDB username
 define('DB_PASS', '');            // Change to your MariaDB password
 define('DB_NAME', 'timetracker_db');

@@ -1,10 +1,28 @@
-version: '3.8'
 
 services:
   web:
-    image: php:7.1-apache
+    image: php:8.2-apache
     volumes:
-      - .:/var/www/html
+      - "./:/var/www/html"
     ports:
       - 80:80
       - 443:443
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: timetracker_db
+      DB_USER: root
+      DB_PASS: 
+  
+  db:
+    image: mysql:latest
+    environment:
+      MYSQL_ROOT_PASSWORD: ""
+      MYSQL_DATABASE: timetracker_db
+      MYSQL_USER: root
+      MYSQL_PASSWORD: ""
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+    ports:
+      - 3306:3306
